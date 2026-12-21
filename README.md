@@ -35,6 +35,11 @@ All rules with their replacements: [rules.md](.claude/skills/abap-s4-readiness/r
 | [z_order_conditions](reports/z_order_conditions.md) | Freight total from `KONV` misses new orders |
 | [z_goods_movements](reports/z_goods_movements.md) | Cuts off long material numbers and loses quantities |
 
+## Measured on real code
+
+On 12 open-source projects it had never seen, **48 of 62 findings were correct (77%)**, not counting style rules.
+On four comparable rules it found 32 of the 34 places reported by abaplint. Method, false alarms and gaps: [BENCHMARK.md](BENCHMARK.md)
+
 ## Use it
 
 Open this folder in Claude Code and ask:

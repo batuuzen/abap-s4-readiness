@@ -104,6 +104,43 @@ class Details(unittest.TestCase):
     def test_comments_and_literals_are_ignored(self):
         self.assertEqual(rules("* SELECT * FROM konv.\nWRITE 'a. SELECT * FROM konv'. \" MOVE a TO b."), [])
 
+    def test_for_all_entries_guards(self):
+        fae = "SELECT a FROM t FOR ALL ENTRIES IN lt WHERE a = lt-a INTO TABLE lr."
+        fill = "SELECT a FROM u INTO TABLE lt."
+        safe = ["IF NOT lt[] IS INITIAL. {} ENDIF.", "IF lines( lt ) > 0. {} ENDIF.",
+                "IF lt IS INITIAL. RETURN. ENDIF. {}", "IF lt IS INITIAL. x = 1. ELSE. {} ENDIF.",
+                fill + " IF sy-subrc = 0. {} ENDIF.", fill + " IF sy-subrc <> 0. RETURN. ENDIF. {}",
+                "WHILE lt IS NOT INITIAL. {} ENDWHILE.", "CHECK: x = 1, line_exists( lt[ a = 1 ] ). {}"]
+        unsafe = ["IF lt IS NOT INITIAL. x = 1. ENDIF. {}", "IF lt IS INITIAL. {} ENDIF.",
+                  "WHILE lt IS NOT INITIAL. x = 1. ENDWHILE. {}", "CHECK NOT line_exists( lt[ a = 1 ] ). {}",
+                  "IF lt IS NOT INITIAL OR x = 1. {} ENDIF.", "CHECK lt IS NOT INITIAL. " + fill + " {}",
+                  "FORM a. CHECK lt IS NOT INITIAL. ENDFORM. FORM b. {} ENDFORM."]
+        for code in safe:
+            with self.subTest(safe=code):
+                self.assertNotIn("HANA-03", rules(code.format(fae)))
+        for code in unsafe:
+            with self.subTest(unsafe=code):
+                self.assertIn("HANA-03", rules(code.format(fae)))
+
+    def test_extract_field_groups_are_not_database_writes(self):
+        self.assertEqual(rules("INSERT knvv-kunnr INTO header."), [])
+
+    def test_variable_named_select(self):
+        self.assertEqual(rules("DO 3 TIMES. select = select->next( ). ENDDO."), [])
+
+    def test_count_with_limit_needs_no_order(self):
+        self.assertEqual(rules("SELECT COUNT( * ) FROM t INTO @x UP TO 10 ROWS."), [])
+
+    def test_dynamic_write_and_generated_code(self):
+        self.assertEqual(rules("DELETE FROM (lv_table)."), ["SEC-02"])
+        self.assertEqual(rules("GENERATE SUBROUTINE POOL lt_code NAME lv_name."), ["SEC-02"])
+
+    def test_delete_in_loop(self):
+        self.assertEqual(rules("DO 3 TIMES. DELETE FROM zlog WHERE id = 1. ENDDO."), ["HANA-08"])
+
+    def test_generated_table_maintenance_is_skipped(self):
+        self.assertEqual(rules("SELECT * FROM zconf WHERE (vim_wheretab). ENDSELECT."), [])
+
     def test_sort_makes_binary_search_safe(self):
         code = "SELECT a FROM t INTO TABLE lt. {} READ TABLE lt INTO ls WITH KEY a = 1 BINARY SEARCH."
         self.assertEqual(rules(code.format("")), ["HANA-01"])

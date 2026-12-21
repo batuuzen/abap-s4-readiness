@@ -50,7 +50,7 @@ Confirm every replacement in the target release. Released CDS views for common t
 | Rule | Problem | Fix |
 |---|---|---|
 | SEC-01 | `CALL TRANSACTION` without authority check addition | Add `WITH AUTHORITY-CHECK` and handle `CX_SY_AUTHORIZATION_ERROR`. |
-| SEC-02 | Dynamic table or `WHERE` clause | Validate with `CL_ABAP_DYN_PRG`, or use static SQL. |
+| SEC-02 | Dynamic SQL or `GENERATE SUBROUTINE POOL` | Validate with `CL_ABAP_DYN_PRG`, or use static code. |
 | SEC-03 | Hard-coded user name | Use an authorization object. |
 | SEC-04 | `CLIENT SPECIFIED` | Remove it unless cross-client access is really intended. |
 
