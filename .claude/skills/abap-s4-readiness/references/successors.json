@@ -1,0 +1,147 @@
+{
+ "source": "https://github.com/SAP/abap-atc-cr-cv-s4hc (Apache-2.0), src/objectReleaseInfo_PCE2023_3.json",
+ "note": "Selected tables only. Changed: reduced to table name and successor names.",
+ "successors": {
+  "AFKO": [
+   "I_MANUFACTURINGORDER"
+  ],
+  "AFPO": [
+   "I_MANUFACTURINGORDERITEM"
+  ],
+  "AUFK": [
+   "I_ORDER"
+  ],
+  "BKPF": [
+   "I_JOURNALENTRY"
+  ],
+  "BSEG": [
+   "I_OPERATIONALACCTGDOCITEM"
+  ],
+  "CEPC": [
+   "I_PROFITCENTER"
+  ],
+  "CSKS": [
+   "I_COSTCENTER"
+  ],
+  "CSKT": [
+   "I_COSTCENTERTEXT"
+  ],
+  "EBAN": [
+   "I_PURCHASEREQUISITIONITEMAPI01"
+  ],
+  "EBKN": [
+   "I_PURREQNACCTASSGMTAPI01"
+  ],
+  "EINA": [
+   "I_PURCHASINGINFORECORDAPI01"
+  ],
+  "EINE": [
+   "I_PURCHASINGINFORECORDAPI01"
+  ],
+  "EKET": [
+   "I_PURORDSCHEDULELINEAPI01"
+  ],
+  "EKKO": [
+   "I_PURCHASEORDERAPI01"
+  ],
+  "EKPO": [
+   "I_PURCHASEORDERITEMAPI01"
+  ],
+  "KNA1": [
+   "I_CUSTOMER"
+  ],
+  "KNB1": [
+   "I_CUSTOMERCOMPANY"
+  ],
+  "KNVP": [
+   "I_CUSTSALESPARTNERFUNC"
+  ],
+  "KNVV": [
+   "I_CUSTOMERSALESAREA"
+  ],
+  "LFA1": [
+   "I_SUPPLIER"
+  ],
+  "LFB1": [
+   "I_SUPPLIERCOMPANY"
+  ],
+  "LIKP": [
+   "I_DELIVERYDOCUMENT"
+  ],
+  "LIPS": [
+   "I_DELIVERYDOCUMENTITEM"
+  ],
+  "MARA": [
+   "I_PRODUCT",
+   "I_PRODUCTPROCUREMENT",
+   "I_PRODUCTQM",
+   "I_PRODUCTSALES",
+   "I_PRODUCTSTORAGE_2"
+  ],
+  "MARC": [
+   "I_PRODUCTPLANTBASIC",
+   "I_PRODUCTPLANTCOSTING",
+   "I_PRODUCTPLANTFORECAST",
+   "I_PRODUCTPLANTINTLTRD",
+   "I_PRODUCTPLANTPROCUREMENT",
+   "I_PRODUCTPLANTQTMANAGEMENT",
+   "I_PRODUCTPLANTSALES",
+   "I_PRODUCTSUPPLYPLANNING",
+   "I_PRODUCTWORKSCHEDULING"
+  ],
+  "MARD": [
+   "I_PRODUCTSTORAGELOCATIONBASIC"
+  ],
+  "MARM": [
+   "I_PRODUCTUNITSOFMEASURE"
+  ],
+  "MKPF": [
+   "I_MATERIALDOCUMENTHEADER_2"
+  ],
+  "MSEG": [
+   "I_MATERIALDOCUMENTITEM_2"
+  ],
+  "SKA1": [
+   "I_GLACCOUNTINCHARTOFACCOUNTS"
+  ],
+  "SKAT": [
+   "I_GLACCOUNTTEXT"
+  ],
+  "SKB1": [
+   "I_GLACCOUNTINCOMPANYCODE"
+  ],
+  "T001": [
+   "I_COMPANYCODE"
+  ],
+  "T005": [
+   "I_COUNTRY"
+  ],
+  "T005T": [
+   "I_COUNTRYTEXT"
+  ],
+  "TCURR": [
+   "I_EXCHANGERATERAWDATA"
+  ],
+  "TVKO": [
+   "I_SALESORGANIZATION"
+  ],
+  "VBAK": [
+   "I_SALESDOCUMENT"
+  ],
+  "VBAP": [
+   "I_SALESDOCUMENTITEM"
+  ],
+  "VBEP": [
+   "I_SALESDOCUMENTSCHEDULELINE"
+  ],
+  "VBFA": [
+   "I_SDDOCUMENTMULTILEVELPROCFLOW"
+  ],
+  "VBRK": [
+   "I_BILLINGDOCUMENTBASIC"
+  ],
+  "VBRP": [
+   "I_BILLINGDOCUMENTITEMBASIC"
+  ]
+ }
+}

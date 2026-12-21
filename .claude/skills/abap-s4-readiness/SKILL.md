@@ -9,10 +9,11 @@ description: Review custom ABAP code for SAP S/4HANA readiness. Use when asked t
    AI provider. If it looks like client or SAP-delivered code, stop and ask the
    user to confirm they are allowed to use it here.
 2. **Scan:** run `python scripts/scan.py --json <files>` (path relative to this skill).
+   Add `--clean-core` when the user asks about clean core, ABAP Cloud or released APIs.
 3. **Confirm each candidate** by reading the surrounding code. Drop false
    positives and say why. Then look for what a pattern scan cannot see, such as
    a dependency on row order across routines.
-4. **Look up the fix** in `references/rules.md`. If a replacement is not listed
+4. **Look up the fix** in `references/rules.md`, and released CDS views in `references/successors.json`. If a replacement is not listed
    there, say that it must be checked in the SAP simplification list. Do not
    guess table, field or CDS view names.
 5. **Write the report** in the format below. Do not change the source unless asked.

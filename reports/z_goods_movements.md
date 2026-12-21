@@ -1,6 +1,6 @@
 # z_goods_movements: S/4HANA readiness
 
-**5 confirmed: 3 High, 1 Medium, 1 Low.** Fix lines 7 and 22 first: they corrupt the export.
+**6 confirmed: 3 High, 2 Medium, 1 Low.** Fix lines 7 and 22 first: they corrupt the export.
 
 | Line | Severity | Rule | Problem |
 |---|---|---|---|
@@ -9,6 +9,7 @@
 | 16 | Medium | MM-01 | `MSEG` is read through a compatibility view. |
 | 22 | High | HANA-01 | Duplicates are only removed when they happen to be adjacent, so the result can vary. |
 | 29 | High | BP-01 | `XD02` is replaced by Business Partner maintenance. |
+| 29 | Medium | SEC-01 | The call does not check whether the user may start the transaction. |
 
 **Beyond the scan:** removing duplicates by material also throws away the quantity of every
 other movement. The report most likely needs a sum per material.
@@ -26,7 +27,11 @@ SELECT FROM mseg
   INTO TABLE @DATA(lt_export).
 
 IF p_cust = 'X'.
-  CALL TRANSACTION 'BP'.
+  TRY.
+      CALL TRANSACTION 'BP' WITH AUTHORITY-CHECK.
+    CATCH cx_sy_authorization_error.
+      MESSAGE 'No authorization for transaction BP' TYPE 'I'.
+  ENDTRY.
 ENDIF.
 ```
 
