@@ -44,7 +44,7 @@ Check samples/z_delivery_status.abap for S/4HANA readiness
 ```
 
 To use it elsewhere, copy `.claude/skills/abap-s4-readiness` into that project's `.claude/skills`.
-The scanner also runs alone, with Python 3.9+ and no packages:
+The scanner also runs alone, with Python 3.10+ and no packages:
 
 ```
 python .claude/skills/abap-s4-readiness/scripts/scan.py samples/z_delivery_status.abap
